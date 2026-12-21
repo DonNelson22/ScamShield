@@ -1,0 +1,12 @@
+
+url,label
+https://www.google.com,legitimate
+https://www.microsoft.com,legitimate
+https://www.wikipedia.org,legitimate
+https://www.amazon.com,legitimate
+https://www.github.com,legitimate
+http://secure-login-example.invalid,phishing
+http://account-verify-example.invalid,phishing
+http://bank-update-example.invalid,phishing
+http://password-reset-example.invalid,phishing
+http://free-prize-example.invalid,phishing

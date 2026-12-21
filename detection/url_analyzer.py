@@ -1,12 +1,14 @@
-
-from urllib.parse import urlparse
+﻿import re
 import ipaddress
-import re
+import joblib
+from urllib.parse import urlparse
+
+# Load trained ML model
+model = joblib.load("models/phishing_model.pkl")
 
 
 def analyze_url(url):
 
-    # Validate input
     url = url.strip()
 
     if not url:
@@ -27,7 +29,6 @@ def analyze_url(url):
     except ValueError:
         return {"error": "Invalid URL"}
 
-    # Extract URL features
     features = {
         "url_length": len(url),
         "uses_https": parsed.scheme == "https",
@@ -43,14 +44,12 @@ def analyze_url(url):
         "subdomain_count": max(0, len(domain.split(".")) - 2)
     }
 
-    # Check whether the hostname is an IP address
     try:
         ipaddress.ip_address(domain)
         features["contains_ip"] = True
     except ValueError:
         pass
 
-    # Calculate initial rule-based risk score
     risk_points = 0
 
     if features["url_length"] > 100:
@@ -68,8 +67,16 @@ def analyze_url(url):
     if features["subdomain_count"] > 3:
         risk_points += 1
 
-    # Preliminary classification
-    if risk_points >= 3:
+    # Machine Learning prediction
+    ml_prediction = model.predict([url])[0]
+    ml_probabilities = model.predict_proba([url])[0]
+
+    classes = model.classes_.tolist()
+    phishing_index = classes.index("phishing")
+    phishing_probability = float(ml_probabilities[phishing_index])
+
+    # Combined result
+    if ml_prediction == "phishing" or risk_points >= 3:
         risk = "Suspicious"
     else:
         risk = "No obvious warning signs"
@@ -79,7 +86,10 @@ def analyze_url(url):
         "domain": domain,
         "features": features,
         "risk_points": risk_points,
-        "risk": risk
+        "ml_prediction": ml_prediction,
+        "phishing_probability": round(phishing_probability, 4),
+        "risk": risk,
+        "notice": "Experimental model. This result does not guarantee that a URL is safe."
     }
 
 
@@ -87,11 +97,9 @@ if __name__ == "__main__":
 
     print("\n===== ScamShield URL Analyzer =====")
 
-    user_url = input("\nEnter URL to analyse: ")
+    user_url = input("Enter URL to analyse: ")
 
     result = analyze_url(user_url)
-
-    print("\n===== Analysis Result =====")
 
     for key, value in result.items():
         print(f"{key}: {value}")
