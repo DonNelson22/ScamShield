@@ -1,0 +1,97 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScamShield | Cybersecurity Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="brand">🛡️ ScamShield</div>
+        <span class="status">● Protection Assistant</span>
+    </header>
+
+    <main>
+        <section class="hero">
+            <p class="eyebrow">AI-POWERED CYBERSECURITY</p>
+            <h1>Stay one step ahead of <span>online scams.</span></h1>
+            <p>Check suspicious URLs and understand potential online threats.</p>
+        </section>
+
+        <section class="scanner">
+            <h2>URL Security Scanner</h2>
+            <p>Paste a URL below to analyze its potential risk.</p>
+
+            <form id="scanForm">
+                <input
+                    type="text"
+                    id="urlInput"
+                    placeholder="https://example.com"
+                    required
+                >
+                <button type="submit" id="scanButton">Analyze URL</button>
+            </form>
+
+
+<section class="scanner-section">
+    <h2>WhatsApp Scam Message Detection</h2>
+    <p>Paste a suspicious WhatsApp or SMS message below.</p>
+
+    <form id="messageForm">
+        <textarea
+            id="messageInput"
+            placeholder="Paste your suspicious message here..."
+            rows="5"
+            required
+        ></textarea>
+
+        <button type="submit" id="messageButton">
+            Analyze Message
+        </button>
+    </form>
+
+    <p id="messageStatus"></p>
+
+    <div id="messageResult" class="hidden"></div>
+</section>
+
+            <p id="message" role="status"></p>
+            <div id="result" class="result hidden"></div>
+        </section>
+<section class="analytics">
+    <h2>Security Analytics</h2>
+
+    <div class="stats">
+        <div class="stat-card">
+            <h3 id="totalScans">0</h3>
+            <p>Total Scans</p>
+        </div>
+
+        <div class="stat-card">
+            <h3 id="suspiciousScans">0</h3>
+            <p>Suspicious Results</p>
+        </div>
+    </div>
+</section>
+
+<section class="history">
+    <div class="history-header">
+        <h2>Recent Scan History</h2>
+        <button id="clearHistory" type="button">Clear History</button>
+    </div>
+
+    <div id="historyList">No scans yet.</div>
+</section>
+
+        <section class="notice">
+            <strong>Security reminder</strong>
+            <p>ScamShield provides experimental assessments. A result with no known warning signs does not guarantee that a website is safe.</p>
+        </section>
+    </main>
+
+    <footer>ScamShield · Cybersecurity Awareness Project</footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+
+message,label
+"Congratulations! You have won a cash prize. Claim your reward now.",scam
+"Share your OTP immediately to verify your bank account.",scam
+"Your account will be blocked unless you verify your details.",scam
+"Pay a processing fee to receive your lottery prize.",scam
+"Click this link to claim your free gift.",scam
+"Your parcel delivery is pending. Pay the fee to release it.",scam
+"Your bank account needs immediate verification. Share your password.",scam
+"You have been selected for a special cash reward.",scam
+"Send money now to confirm your prize.",scam
+"Urgent! Your account has been suspended. Verify immediately.",scam
+"Hi, are we meeting at college tomorrow?",legitimate
+"Your assignment submission deadline is Friday.",legitimate
+"Thank you for attending today's meeting.",legitimate
+"I will call you when I reach home.",legitimate
+"Your appointment is confirmed for Monday.",legitimate
+"Please send me the project report.",legitimate
+"The class starts at 9 AM tomorrow.",legitimate
+"Happy birthday! Have a wonderful day.",legitimate
+"Your order has been delivered successfully.",legitimate
+"Can you share the notes from today's class?",legitimate
