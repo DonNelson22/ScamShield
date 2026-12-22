@@ -1,4 +1,5 @@
-﻿<!DOCTYPE html>
+﻿
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -6,6 +7,7 @@
     <title>ScamShield | Cybersecurity Assistant</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
     <header>
         <div class="brand">🛡️ ScamShield</div>
@@ -19,6 +21,7 @@
             <p>Check suspicious URLs and understand potential online threats.</p>
         </section>
 
+        <!-- URL Scanner -->
         <section class="scanner">
             <h2>URL Security Scanner</h2>
             <p>Paste a URL below to analyze its potential risk.</p>
@@ -33,64 +36,97 @@
                 <button type="submit" id="scanButton">Analyze URL</button>
             </form>
 
-
-<section class="scanner-section">
-    <h2>WhatsApp Scam Message Detection</h2>
-    <p>Paste a suspicious WhatsApp or SMS message below.</p>
-
-    <form id="messageForm">
-        <textarea
-            id="messageInput"
-            placeholder="Paste your suspicious message here..."
-            rows="5"
-            required
-        ></textarea>
-
-        <button type="submit" id="messageButton">
-            Analyze Message
-        </button>
-    </form>
-
-    <p id="messageStatus"></p>
-
-    <div id="messageResult" class="hidden"></div>
-</section>
-
             <p id="message" role="status"></p>
             <div id="result" class="result hidden"></div>
         </section>
-<section class="analytics">
-    <h2>Security Analytics</h2>
 
-    <div class="stats">
-        <div class="stat-card">
-            <h3 id="totalScans">0</h3>
-            <p>Total Scans</p>
-        </div>
+        <!-- Message Scanner -->
+        <section class="scanner-section">
+            <h2>WhatsApp Scam Message Detection</h2>
+            <p>Paste a suspicious WhatsApp or SMS message below.</p>
 
-        <div class="stat-card">
-            <h3 id="suspiciousScans">0</h3>
-            <p>Suspicious Results</p>
-        </div>
-    </div>
-</section>
+            <form id="messageForm">
+                <textarea
+                    id="messageInput"
+                    placeholder="Paste your suspicious message here..."
+                    rows="5"
+                    required
+                ></textarea>
 
-<section class="history">
-    <div class="history-header">
-        <h2>Recent Scan History</h2>
-        <button id="clearHistory" type="button">Clear History</button>
-    </div>
+                <button type="submit" id="messageButton">
+                    Analyze Message
+                </button>
+            </form>
 
-    <div id="historyList">No scans yet.</div>
-</section>
+            <p id="messageStatus" role="status"></p>
+            <div id="messageResult" class="hidden"></div>
+        </section>
 
+        <!-- Security Analytics -->
+        <section class="analytics">
+            <h2>Security Analytics</h2>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <h3 id="totalScans">0</h3>
+                    <p>Total URL Scans</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3 id="suspiciousScans">0</h3>
+                    <p>Suspicious URL Results</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3 id="totalMessageScans">0</h3>
+                    <p>Total Message Scans</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3 id="suspiciousMessageScans">0</h3>
+                    <p>Messages Needing Caution</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- URL History -->
+        <section class="history">
+            <div class="history-header">
+                <h2>Recent URL Scan History</h2>
+                <button id="clearHistory" type="button">Clear History</button>
+            </div>
+
+            <div id="historyList">No URL scans yet.</div>
+        </section>
+
+        <!-- Message History -->
+        <section class="history-section">
+            <div class="history-header">
+                <h2>Message Scan History</h2>
+                <button id="clearMessageHistory" type="button">
+                    Clear History
+                </button>
+            </div>
+
+            <div id="messageHistoryList">
+                No message scans yet.
+            </div>
+        </section>
+
+        <!-- Security Reminder -->
         <section class="notice">
-            <strong>Security reminder</strong>
-            <p>ScamShield provides experimental assessments. A result with no known warning signs does not guarantee that a website is safe.</p>
+            <strong>Security Reminder</strong>
+            <p>
+                ScamShield provides experimental assessments.
+                No warning signs detected does not guarantee that
+                a message or website is safe.
+            </p>
         </section>
     </main>
 
-    <footer>ScamShield · Cybersecurity Awareness Project</footer>
+    <footer>
+        ScamShield · Cybersecurity Awareness Project
+    </footer>
 
     <script src="script.js"></script>
 </body>
